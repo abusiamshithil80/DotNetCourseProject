@@ -1,0 +1,8 @@
+{
+  "folders": [
+    { "path": "Project" },
+    { "path": "Project.BLL" },
+    { "path": "Project.DAL" }
+  ],
+  "settings": {}
+}
