@@ -1,0 +1,185 @@
+{
+  "info": {
+    "name": "CertVerify API",
+    "description": "Member 2 core: session authentication, user administration, and student management. Postman keeps the session cookie from login for the protected requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5080/api"
+    },
+    {
+      "key": "userId",
+      "value": "replace-with-user-guid"
+    },
+    {
+      "key": "studentId",
+      "value": "replace-with-student-guid"
+    },
+    {
+      "key": "registrationNumber",
+      "value": "REG-2026-001"
+    }
+  ],
+  "item": [
+    {
+      "name": "Member 2 - Users and Students (core)",
+      "item": [
+        {
+          "name": "Authentication",
+          "item": [
+            {
+              "name": "Login as seeded Admin",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"admin@certverify.com\",\n  \"password\": \"Admin123\"\n}"
+                },
+                "url": "{{baseUrl}}/auth/login"
+              }
+            },
+            {
+              "name": "Current session (me)",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/auth/me"
+              }
+            },
+            {
+              "name": "Logout",
+              "request": {
+                "method": "POST",
+                "url": "{{baseUrl}}/auth/logout"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Users (Admin only)",
+          "item": [
+            {
+              "name": "List users",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/user"
+              }
+            },
+            {
+              "name": "Get user by id",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/user/{{userId}}"
+              }
+            },
+            {
+              "name": "Create Staff user",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Sample Staff\",\n  \"email\": \"staff@example.com\",\n  \"password\": \"Staff123\",\n  \"role\": \"Staff\"\n}"
+                },
+                "url": "{{baseUrl}}/user"
+              }
+            },
+            {
+              "name": "Delete user by id",
+              "request": {
+                "method": "DELETE",
+                "url": "{{baseUrl}}/user/{{userId}}"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Students (logged in; delete is Admin only)",
+          "item": [
+            {
+              "name": "List students",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/student"
+              }
+            },
+            {
+              "name": "Search students",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/student/search?q=Sample"
+              }
+            },
+            {
+              "name": "Get student by id",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/student/{{studentId}}"
+              }
+            },
+            {
+              "name": "Get student by registration number",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/student/by-registration/{{registrationNumber}}"
+              }
+            },
+            {
+              "name": "Create student",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Sample Student\",\n  \"roll_number\": \"ROLL-001\",\n  \"registration_number\": \"REG-2026-001\",\n  \"institute\": \"Sample Institute\",\n  \"passing_year\": 2026,\n  \"result\": \"5.00\"\n}"
+                },
+                "url": "{{baseUrl}}/student"
+              }
+            },
+            {
+              "name": "Update student",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Sample Student Updated\",\n  \"roll_number\": \"ROLL-001\",\n  \"registration_number\": \"REG-2026-001\",\n  \"institute\": \"Sample Institute\",\n  \"passing_year\": 2026,\n  \"result\": \"5.00\"\n}"
+                },
+                "url": "{{baseUrl}}/student/{{studentId}}"
+              }
+            },
+            {
+              "name": "Delete student (Admin only)",
+              "request": {
+                "method": "DELETE",
+                "url": "{{baseUrl}}/student/{{studentId}}"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

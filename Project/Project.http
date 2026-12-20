@@ -1,6 +1,15 @@
-@Project_HostAddress = http://localhost:5296
+@Project_HostAddress = http://localhost:5080/api
 
-GET {{Project_HostAddress}}/weatherforecast/
-Accept: application/json
+POST {{Project_HostAddress}}/auth/login
+Content-Type: application/json
 
-###
+{
+  "email": "admin@certverify.com",
+  "password": "Admin123"
+}
+
+### Get current session
+GET {{Project_HostAddress}}/auth/me
+
+### List students (requires a login session)
+GET {{Project_HostAddress}}/student
